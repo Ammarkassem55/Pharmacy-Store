@@ -1,0 +1,124 @@
+.loading {
+  --primary: #1e3a8a; /* أزرق */
+  font-family: "DM Sans", sans-serif;
+  height: 50vh;
+  display: grid;
+  place-items: center;
+  background-color: #ffffff;
+  color: #1e3a8a;
+  text-align: center;
+}
+
+.loading :global(.preloader) {
+  width: 100%;
+  max-width: 20em;
+}
+
+.loading :global(.cart) {
+  display: block;
+  margin: 0 auto 1em auto;
+  width: 8em;
+  height: 8em;
+}
+
+.loading :global(.cart__lines),
+.loading :global(.cart__top),
+.loading :global(.cart__wheel1),
+.loading :global(.cart__wheel2),
+.loading :global(.cart__wheel-stroke) {
+  animation: cartLines 2s ease-in-out infinite;
+}
+
+.loading :global(.cart__lines) {
+  stroke: var(--primary);
+}
+
+.loading :global(.cart__top) {
+  animation-name: cartTop;
+}
+
+.loading :global(.cart__wheel1) {
+  animation-name: cartWheel1;
+  transform: rotate(-0.25turn);
+  transform-origin: 43px 111px;
+}
+
+.loading :global(.cart__wheel2) {
+  animation-name: cartWheel2;
+  transform: rotate(0.25turn);
+  transform-origin: 102px 111px;
+}
+
+.loading :global(.cart__wheel-stroke) {
+  animation-name: cartWheelStroke;
+}
+
+.loading :global(.cart__track) {
+  stroke: hsla(0, 0%, 0%, 0.1);
+}
+
+/* النص أسفل الـ cart */
+.loading :global(.preloader__text) {
+  margin-top: 1em;
+  font-size: 1rem;
+  color: var(--primary);
+}
+
+.loading :global(.preloader__msg--last) {
+  display: block;
+  font-size: 0.875rem;
+  color: gray;
+  margin-top: 0.5em;
+}
+
+/* Animations */
+@keyframes cartLines {
+  from,
+  to {
+    opacity: 0;
+  }
+  8%,
+  92% {
+    opacity: 1;
+  }
+}
+
+@keyframes cartTop {
+  from {
+    stroke-dashoffset: -338;
+  }
+  50% {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 338;
+  }
+}
+
+@keyframes cartWheel1 {
+  from {
+    transform: rotate(-0.25turn);
+  }
+  to {
+    transform: rotate(2.75turn);
+  }
+}
+
+@keyframes cartWheel2 {
+  from {
+    transform: rotate(0.25turn);
+  }
+  to {
+    transform: rotate(3.25turn);
+  }
+}
+
+@keyframes cartWheelStroke {
+  from,
+  to {
+    stroke-dashoffset: 81.68;
+  }
+  50% {
+    stroke-dashoffset: 40.84;
+  }
+}
